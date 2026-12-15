@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Translate",
-    "description": "Two-pane translation panel: source on the left, translation on the right, with swappable languages and model + reasoning-effort pickers.",
+    "title": "Paragraph Translate",
+    "description": "Two-pane paragraph translation panel for DeepSeek Harness: source on the left, streaming translation on the right, swappable languages with flags, and a model + reasoning-effort picker.",
     "detail": "docs/DETAIL.md"
   }
 }

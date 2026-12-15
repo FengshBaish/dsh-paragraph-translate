@@ -1,9 +1,18 @@
 {
-  "name": "@local/dsh-translate",
+  "name": "dsh-paragraph-translate",
   "version": "1.0.0",
-  "private": true,
-  "description": "两栏翻译面板：左侧原文、右侧译文，支持源/目标语言对调、模型与思考强度选择。 / Two-pane translation panel: source on the left, translation on the right, with swappable languages and model + reasoning-effort pickers.",
+  "description": "文段翻译 / Paragraph Translate — a two-pane translation panel for DeepSeek Harness: source on the left, streaming translation on the right, swappable languages with flags, and model + reasoning-effort pickers.",
   "icon": "icon.svg",
+  "license": "MIT",
+  "author": "FengshBaish",
+  "homepage": "https://github.com/FengshBaish/dsh-translate#readme",
+  "bugs": {
+    "url": "https://github.com/FengshBaish/dsh-translate/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FengshBaish/dsh-translate.git"
+  },
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -18,9 +27,15 @@
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
+    "assets",
+    "scripts",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "scripts": {
+    "test": "node scripts/route-test.mjs && node scripts/client-smoke.mjs"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -30,11 +45,15 @@
       "inject": []
     }
   },
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
   "keywords": [
     "deepseek-harness",
     "dsh",
     "dsh-plugin",
     "translate",
-    "translation"
+    "translation",
+    "paragraph"
   ]
 }

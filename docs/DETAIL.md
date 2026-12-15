@@ -1,6 +1,6 @@
-# 翻译 / Translate
+# 文段翻译 / Paragraph Translate
 
-左侧原文、右侧译文的两栏翻译面板。侧栏入口（`sidebar.panellist`）点击后切到主区面板（`main` 槽位，key 同为 `dsh-translate`）。
+左侧原文、右侧译文的两栏翻译面板。侧栏入口（`sidebar.panellist`）点击后切到主区面板（`main` 槽位，key 同为 `dsh-paragraph-translate`）。
 
 ## 界面
 
@@ -22,11 +22,11 @@
 - 模型下拉按提供方分组，来源是宿主 `llm.listProviders()` + `llm.listModels()`，即 DSH 当前真实可用的模型。
 - 思考强度来自 `llm.resolveModelInfo(provider, model).reasoning.efforts`；模型不支持时该下拉自动隐藏，菜单靠右对齐以免溢出面板。
 - `Ctrl+Enter` / `Cmd+Enter` 开始翻译；翻译中按钮变为「停止」，可中断。
-- 内容、语言、模型选择保存在 `localStorage`（键 `dsh-translate:panel-state`），刷新后仍在。
+- 内容、语言、模型选择保存在 `localStorage`（键 `dsh-paragraph-translate:panel-state`），刷新后仍在。
 
 ### 旗帜素材
 
-`assets/flags/<语言 id>.svg` 是源素材（flag-icons 矩形版，MIT），运行时并不加载这些文件。构建时 `_scratch/2026-12-14-dsh-translate-plugin/bake-flags.mjs` 把它们压成 `data:image/svg+xml` 内联进 `lib/client.js` 的 `FLAG_DATA`（`/* @flags:start */` 与 `/* @flags:end */` 之间），所以插件无资源请求、离线可用、也不受主题影响。压缩时保留 `id` 与 `xmlns:xlink`——中国星、香港紫荆、韩国太极、印度法轮都靠 `<use xlink:href="#…">` 引用同图元素。新增语言时把旗帜丢进 `assets/flags/`，再跑一次脚本即可。
+`assets/flags/<语言 id>.svg` 是源素材（flag-icons 矩形版，MIT），运行时并不加载这些文件。构建时 `scripts/bake-flags.mjs` 把它们压成 `data:image/svg+xml` 内联进 `lib/client.js` 的 `FLAG_DATA`（`/* @flags:start */` 与 `/* @flags:end */` 之间），所以插件无资源请求、离线可用、也不受主题影响。压缩时保留 `id` 与 `xmlns:xlink`——中国星、香港紫荆、韩国太极、印度法轮都靠 `<use xlink:href="#…">` 引用同图元素。新增语言时把旗帜丢进 `assets/flags/`，再跑一次脚本即可。
 
 ### 文案与本地化
 
@@ -53,9 +53,9 @@
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| GET | `/plugins/dsh-translate/models` | `{ providers: [{ id, name, models: [{ id, name, description }] }] }`，目录缓存 5 分钟 |
-| GET | `/plugins/dsh-translate/efforts?provider=&model=` | `{ efforts: [{ id, name, description }], defaultEffort }` |
-| POST | `/plugins/dsh-translate/translate` | 请求 `{ text, sourceLanguage, targetLanguage, sourceName, targetName, provider, model, reasoningEffort? }`；响应 `application/x-ndjson`，逐行 `{"type":"delta","text":…}` / `{"type":"usage",…}` / `{"type":"done"}` / `{"type":"error","code","message"}` |
+| GET | `/plugins/dsh-paragraph-translate/models` | `{ providers: [{ id, name, models: [{ id, name, description }] }] }`，目录缓存 5 分钟 |
+| GET | `/plugins/dsh-paragraph-translate/efforts?provider=&model=` | `{ efforts: [{ id, name, description }], defaultEffort }` |
+| POST | `/plugins/dsh-paragraph-translate/translate` | 请求 `{ text, sourceLanguage, targetLanguage, sourceName, targetName, provider, model, reasoningEffort? }`；响应 `application/x-ndjson`，逐行 `{"type":"delta","text":…}` / `{"type":"usage",…}` / `{"type":"done"}` / `{"type":"error","code","message"}` |
 
 ### 翻译请求
 
@@ -85,4 +85,4 @@ ctx.llm.stream({
 
 ## 卸载
 
-`plugin_manager` → 停用/卸载 `@local/dsh-translate`，或从 profile 的 bundle 列表移除；插件不写任何永久配置。
+`plugin_manager` → 停用/卸载 `dsh-paragraph-translate`，或从 profile 的 bundle 列表移除；插件不写任何永久配置。

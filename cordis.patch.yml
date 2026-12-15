@@ -1,3 +1,3 @@
 - insert:
-    - id: dsh-translate
-      name: '@local/dsh-translate'
+    - id: dsh-paragraph-translate
+      name: 'dsh-paragraph-translate'
