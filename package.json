@@ -5,13 +5,13 @@
   "icon": "icon.svg",
   "license": "MIT",
   "author": "FengshBaish",
-  "homepage": "https://github.com/FengshBaish/dsh-translate#readme",
+  "homepage": "https://github.com/FengshBaish/dsh-paragraph-translate#readme",
   "bugs": {
-    "url": "https://github.com/FengshBaish/dsh-translate/issues"
+    "url": "https://github.com/FengshBaish/dsh-paragraph-translate/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/FengshBaish/dsh-translate.git"
+    "url": "git+https://github.com/FengshBaish/dsh-paragraph-translate.git"
   },
   "type": "module",
   "main": "lib/index.js",
