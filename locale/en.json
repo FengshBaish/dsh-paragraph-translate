@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Translate",
+    "description": "Two-pane translation panel: source on the left, translation on the right, with swappable languages and model + reasoning-effort pickers.",
+    "detail": "docs/DETAIL.md"
+  }
+}
